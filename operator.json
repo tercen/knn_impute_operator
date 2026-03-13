@@ -95,8 +95,8 @@
             "joinType": "left",
             "leftPair": {
               "kind": "ColumnPair",
-              "lColumns": [".ri", ".ci"],
-              "rColumns": [".ri", ".ci"]
+              "lColumns": ["Column", "Row"],
+              "rColumns": ["Column", "Row"]
             },
             "rightRelation": {
               "kind": "TableRelation",
