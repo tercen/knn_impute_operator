@@ -52,7 +52,7 @@ if (colmax < 0 || colmax > 1) {
 # Get input data
 # Using as.matrix() for matrix-based operations
 # The matrix has features as rows and samples as columns
-mat <- ctx$as.matrix()
+mat <- ctx$as.matrix(fill = NaN)
 
 # Store original dimensions and indices
 n_rows <- nrow(mat)
