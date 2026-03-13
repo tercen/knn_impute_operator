@@ -14,7 +14,6 @@
   "urls": [
     "https://github.com/tercen/knn_impute_operator"
   ],
-  "container": "tercen/knn_impute_operator",
   "properties": [
     {
       "kind": "IntProperty",
