@@ -103,13 +103,13 @@
               "attributes": [
                 {
                   "kind": "Attribute",
-                  "name": ".imputed",
+                  "name": "imputed",
                   "type": "double",
                   "description": "Imputed value (original value preserved if not missing)"
                 },
                 {
                   "kind": "Attribute",
-                  "name": ".was_imputed",
+                  "name": "was_imputed",
                   "type": "string",
                   "description": "Imputation flag: 'yes' if value was imputed, 'no' if original"
                 }

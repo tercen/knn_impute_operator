@@ -11,8 +11,8 @@
 #   - column: Observation/sample identifier (required)
 #
 # Outputs:
-#   - .imputed: Imputed value (original if not missing)
-#   - .was_imputed: "yes" if imputed, "no" if original
+#   - imputed: Imputed value (original if not missing)
+#   - was_imputed: "yes" if imputed, "no" if original
 #
 # Parameters:
 #   - k: Number of nearest neighbors (default: 10)
@@ -75,8 +75,8 @@ if (n_missing == 0) {
   result <- tibble(
     .ci = as.integer(ci_vec),
     .ri = as.integer(ri_vec),
-    .imputed = as.vector(mat),
-    .was_imputed = "no"
+    imputed = as.vector(mat),
+    was_imputed = "no"
   )
 
 } else if (all(was_na_mat)) {
@@ -117,8 +117,8 @@ if (n_missing == 0) {
   result <- tibble(
     .ci = as.integer(ci_vec),
     .ri = as.integer(ri_vec),
-    .imputed = as.vector(imputed_mat),
-    .was_imputed = ifelse(as.vector(was_na_mat), "yes", "no")
+    imputed = as.vector(imputed_mat),
+    was_imputed = ifelse(as.vector(was_na_mat), "yes", "no")
   )
 }
 
