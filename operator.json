@@ -16,12 +16,10 @@
   ],
   "properties": [
     {
-      "kind": "IntProperty",
+      "kind": "DoubleProperty",
       "name": "k",
       "defaultValue": 10,
-      "minValue": 1,
-      "maxValue": 50,
-      "description": "Number of nearest neighbors to use for imputation"
+      "description": "Number of nearest neighbors to use for imputation (integer, 1-50)"
     },
     {
       "kind": "DoubleProperty",

@@ -34,7 +34,7 @@ library(impute)
 ctx <- tercenCtx()
 
 # Get operator parameters
-k <- ctx$op.value("k", type = as.integer, default = 10L)
+k <- as.integer(ctx$op.value("k", type = as.double, default = 10))
 rowmax <- ctx$op.value("rowmax", type = as.double, default = 0.5)
 colmax <- ctx$op.value("colmax", type = as.double, default = 0.8)
 
