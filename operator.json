@@ -1,0 +1,125 @@
+{
+  "name": "knn_impute_operator",
+  "description": "Impute missing values using k-nearest neighbors algorithm",
+  "tags": [
+    "preprocessing",
+    "imputation",
+    "missing values",
+    "knn",
+    "omics"
+  ],
+  "authors": [
+    "tercen"
+  ],
+  "urls": [
+    "https://github.com/tercen/knn_impute_operator"
+  ],
+  "properties": [
+    {
+      "kind": "IntProperty",
+      "name": "k",
+      "defaultValue": 10,
+      "minValue": 1,
+      "maxValue": 50,
+      "description": "Number of nearest neighbors to use for imputation"
+    },
+    {
+      "kind": "DoubleProperty",
+      "name": "rowmax",
+      "defaultValue": 0.5,
+      "minValue": 0.0,
+      "maxValue": 1.0,
+      "description": "Maximum fraction of missing values per row (features exceeding this are excluded from kNN)"
+    },
+    {
+      "kind": "DoubleProperty",
+      "name": "colmax",
+      "defaultValue": 0.8,
+      "minValue": 0.0,
+      "maxValue": 1.0,
+      "description": "Maximum fraction of missing values per column (samples exceeding this are excluded from kNN)"
+    }
+  ],
+  "operatorSpec": {
+    "kind": "OperatorSpec",
+    "ontologyUri": "https://tercen.com/_ontology/tercen",
+    "ontologyVersion": "1.0.0",
+    "inputSpecs": [
+      {
+        "kind": "CrosstabSpec",
+        "metaFactors": [
+          {
+            "kind": "MetaFactor",
+            "name": "Row",
+            "type": "",
+            "description": "Feature/variable identifier (e.g., lipid_id, protein_id). Required for matrix construction.",
+            "ontologyMapping": "variable",
+            "crosstabMapping": "row",
+            "cardinality": "1..n",
+            "factors": []
+          },
+          {
+            "kind": "MetaFactor",
+            "name": "Column",
+            "type": "",
+            "description": "Observation/sample identifier. Required for matrix construction.",
+            "ontologyMapping": "observation",
+            "crosstabMapping": "column",
+            "cardinality": "1..n",
+            "factors": []
+          }
+        ],
+        "axis": [
+          {
+            "kind": "AxisSpec",
+            "metaFactors": [
+              {
+                "kind": "MetaFactor",
+                "name": "Data",
+                "type": "double",
+                "description": "Numeric measurement values with missing data (NA) to be imputed",
+                "ontologyMapping": "measurement",
+                "crosstabMapping": "y",
+                "cardinality": "1",
+                "factors": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "outputSpecsV2": [
+      {
+        "kind": "OperatorJoinSpec",
+        "joinOperators": [
+          {
+            "kind": "JoinOperator",
+            "joinType": "left",
+            "leftPair": {
+              "kind": "ColumnPair",
+              "lColumns": [".ri", ".ci"],
+              "rColumns": [".ri", ".ci"]
+            },
+            "rightRelation": {
+              "kind": "TableRelation",
+              "attributes": [
+                {
+                  "kind": "Attribute",
+                  "name": ".imputed",
+                  "type": "double",
+                  "description": "Imputed value (original value preserved if not missing)"
+                },
+                {
+                  "kind": "Attribute",
+                  "name": ".was_imputed",
+                  "type": "string",
+                  "description": "Imputation flag: 'yes' if value was imputed, 'no' if original"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
