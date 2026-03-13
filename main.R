@@ -64,14 +64,20 @@ was_na_mat <- is.na(mat)
 # Check if there's anything to impute
 n_missing <- sum(was_na_mat)
 
+# Build .ri/.ci grid matching matrix layout
+# as.vector() on a matrix goes column-by-column: all rows of col 1, then all rows of col 2, etc.
+# This matches .ri varying fastest within each .ci
+ri_vec <- rep(0:(n_rows - 1), times = n_cols)
+ci_vec <- rep(0:(n_cols - 1), each = n_rows)
+
 if (n_missing == 0) {
   # No missing values - return original data with flags
-  result <- ctx$select() %>%
-    mutate(
-      .imputed = .y,
-      .was_imputed = "no"
-    ) %>%
-    select(.ci, .ri, .imputed, .was_imputed)
+  result <- tibble(
+    .ci = as.integer(ci_vec),
+    .ri = as.integer(ri_vec),
+    .imputed = as.vector(mat),
+    .was_imputed = "no"
+  )
 
 } else if (all(was_na_mat)) {
   # All values missing - cannot impute
@@ -107,18 +113,13 @@ if (n_missing == 0) {
 
   imputed_mat <- imputed_result$data
 
-  # Convert back to Tercen format
-  # Need to match the structure from ctx$select()
-  data <- ctx$select() %>% as_tibble()
-
-  # Create result with imputed values
-  # Map matrix positions back to .ri and .ci indices
-  result <- data %>%
-    mutate(
-      .imputed = as.vector(imputed_mat),
-      .was_imputed = ifelse(as.vector(was_na_mat), "yes", "no")
-    ) %>%
-    select(.ci, .ri, .imputed, .was_imputed)
+  # Build result from matrix indices directly (avoids ctx$select() duplicate column issues)
+  result <- tibble(
+    .ci = as.integer(ci_vec),
+    .ri = as.integer(ri_vec),
+    .imputed = as.vector(imputed_mat),
+    .was_imputed = ifelse(as.vector(was_na_mat), "yes", "no")
+  )
 }
 
 # Return result to Tercen
